@@ -44,7 +44,12 @@ next-env.d.ts
 # database
 *.db
 *.db-journal
+*.db.backup*
+*.db.backup*
 prisma/migrations
+prisma/*-backup.prisma
+prisma/seed-*.js
+!prisma/seed.ts
 
 # IDE
 .idea
