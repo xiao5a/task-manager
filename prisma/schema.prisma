@@ -13,7 +13,8 @@ model Task {
   description String?
   department  Department   @relation(fields: [departmentId], references: [id])
   departmentId String
-  assignee    String?
+  assignee    User?        @relation("TaskAssignee", fields: [assigneeId], references: [id])
+  assigneeId  String?
   status      String       @default("PENDING")
   priority    String       @default("MEDIUM")
   dueDate     DateTime?
@@ -28,10 +29,23 @@ model Task {
   updatedAt   DateTime     @updatedAt
 }
 
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  name        String
+  department  Department   @relation(fields: [departmentId], references: [id])
+  departmentId String
+  active      Boolean      @default(true)
+  tasks       Task[]       @relation("TaskAssignee")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
 model Department {
   id        String   @id @default(cuid())
   name      String   @unique
   tasks     Task[]
+  users     User[]
   createdAt DateTime @default(now())
 }
 

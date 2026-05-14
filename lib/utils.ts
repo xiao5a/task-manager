@@ -43,3 +43,9 @@ export function getDateStatusColor(dueDate: Date | null): string {
   if (daysRemaining <= 7) return 'text-yellow-600'
   return 'text-gray-600'
 }
+
+export function getUserDisplayName(user: { name: string; email?: string | null }): string {
+  if (user.name) return user.name
+  if (user.email) return user.email.split('@')[0]
+  return '未知用户'
+}

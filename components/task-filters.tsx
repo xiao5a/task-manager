@@ -7,10 +7,10 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 interface TaskFiltersProps {
-  assignees: string[]
+  users: Array<{ id: string; name: string; department: { name: string } }>
 }
 
-export function TaskFilters({ assignees }: TaskFiltersProps) {
+export function TaskFilters({ users }: TaskFiltersProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [filters, setFilters] = useState<FilterParams>({
@@ -125,9 +125,9 @@ export function TaskFilters({ assignees }: TaskFiltersProps) {
             className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
           >
             <option value="">所有负责人</option>
-            {assignees.map((assignee) => (
-              <option key={assignee} value={assignee}>
-                {assignee}
+            {users.map((user) => (
+              <option key={user.id} value={user.id}>
+                {user.name}
               </option>
             ))}
           </select>

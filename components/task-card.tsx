@@ -51,7 +51,7 @@ export function TaskCard({ task }: TaskCardProps) {
         <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
           <div className="flex items-center gap-1">
             <User className="w-4 h-4" />
-            <span>{task.assignee || '未分配'}</span>
+            <span>{task.assignee?.name || '未分配'}</span>
           </div>
           <div className="flex items-center gap-1">
             <Calendar className="w-4 h-4" />

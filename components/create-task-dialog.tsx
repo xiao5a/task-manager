@@ -20,9 +20,10 @@ import { useRouter } from 'next/navigation'
 
 interface CreateTaskDialogProps {
   departments: Array<{ id: string; name: string }>
+  users: Array<{ id: string; name: string; department: { name: string } }>
 }
 
-export function CreateTaskDialog({ departments }: CreateTaskDialogProps) {
+export function CreateTaskDialog({ departments, users }: CreateTaskDialogProps) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -111,15 +112,22 @@ export function CreateTaskDialog({ departments }: CreateTaskDialogProps) {
 
           {/* 负责人 */}
           <div>
-            <label htmlFor="assignee" className="block text-sm font-medium mb-2">
+            <label htmlFor="assigneeId" className="block text-sm font-medium mb-2">
               负责人
             </label>
-            <Input
-              id="assignee"
-              name="assignee"
-              placeholder="输入负责人姓名"
+            <select
+              id="assigneeId"
+              name="assigneeId"
               disabled={isSubmitting}
-            />
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+            >
+              <option value="">未分配</option>
+              {users.map((user) => (
+                <option key={user.id} value={user.id}>
+                  {user.name} ({user.department.name})
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* 截止日期 */}

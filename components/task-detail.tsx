@@ -8,7 +8,7 @@ import { TASK_STATUSES, PRIORITIES } from '@/lib/constants'
 import { formatDate, getDaysRemaining, isOverdue } from '@/lib/utils'
 import { Calendar, User, Building2, ArrowLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { updateTaskStatus, updateTaskPriority, deleteTask, addComment } from '@/app/tasks/actions'
+import { updateTaskStatus, updateTaskPriority, deleteTask, addComment, updateTaskAssignee } from '@/app/tasks/actions'
 import { NextStepsList } from '@/components/next-steps-list'
 import { DeliverablesList } from '@/components/deliverables-list'
 import { useState } from 'react'
@@ -23,9 +23,10 @@ import {
 
 interface TaskDetailProps {
   task: TaskWithRelations
+  users: Array<{ id: string; name: string; department: { name: string } }>
 }
 
-export function TaskDetail({ task }: TaskDetailProps) {
+export function TaskDetail({ task, users }: TaskDetailProps) {
   const router = useRouter()
   const [newComment, setNewComment] = useState('')
 
@@ -58,6 +59,12 @@ export function TaskDetail({ task }: TaskDetailProps) {
     addComment(task.id, newComment)
     setNewComment('')
     window.location.reload()
+  }
+
+  const handleAssigneeChange = (newAssigneeId: string | null) => {
+    if (newAssigneeId) {
+      updateTaskAssignee(task.id, newAssigneeId)
+    }
   }
 
   return (
@@ -124,7 +131,22 @@ export function TaskDetail({ task }: TaskDetailProps) {
           <div className="flex items-center gap-2">
             <User className="w-4 h-4 text-gray-400" />
             <span className="text-gray-600">负责人:</span>
-            <span className="font-medium">{task.assignee || '未分配'}</span>
+            <Select
+              value={task.assigneeId || ''}
+              onValueChange={handleAssigneeChange}
+            >
+              <SelectTrigger className="w-40">
+                <SelectValue placeholder="未分配" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">未分配</SelectItem>
+                {users.map((user) => (
+                  <SelectItem key={user.id} value={user.id}>
+                    {user.name} ({user.department.name})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-gray-400" />

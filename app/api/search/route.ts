@@ -26,9 +26,9 @@ export async function GET(request: NextRequest) {
         { description: { contains: searchTerm } },
         { description: { contains: searchTermLower } },
         { description: { contains: searchTermUpper } },
-        { assignee: { contains: searchTerm } },
-        { assignee: { contains: searchTermLower } },
-        { assignee: { contains: searchTermUpper } }
+        { assignee: { name: { contains: searchTerm } } },
+        { assignee: { name: { contains: searchTermLower } } },
+        { assignee: { name: { contains: searchTermUpper } } }
       ]
     }
 
@@ -51,13 +51,14 @@ export async function GET(request: NextRequest) {
 
     // 负责人筛选
     if (assignee) {
-      where.assignee = assignee
+      where.assigneeId = assignee
     }
 
     const tasks = await prisma.task.findMany({
       where,
       include: {
         department: true,
+        assignee: true,
         nextSteps: {
           orderBy: { order: 'asc' }
         },
@@ -92,8 +93,11 @@ export async function GET(request: NextRequest) {
         }
 
         // 高亮负责人
-        if (task.assignee && task.assignee.toLowerCase().includes(searchTerm)) {
-          taskObj.assignee = highlightText(task.assignee, searchTerm)
+        if (task.assignee && task.assignee.name && task.assignee.name.toLowerCase().includes(searchTerm)) {
+          taskObj.assignee = {
+            ...task.assignee,
+            name: highlightText(task.assignee.name, searchTerm)
+          }
         }
       }
 

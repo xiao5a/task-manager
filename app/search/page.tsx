@@ -24,7 +24,7 @@ export default function SearchPage() {
   useEffect(() => {
     if (results.length > 0) {
       const uniqueAssignees = Array.from(
-        new Set(results.map(task => task.assignee).filter(Boolean))
+        new Set(results.map(task => task.assignee?.name).filter(Boolean))
       ) as string[]
       setAssignees(uniqueAssignees)
     }

@@ -29,6 +29,9 @@ export default function RootLayout({
                 <Link href="/search" className="text-gray-700 hover:text-gray-900 transition-colors">
                   搜索
                 </Link>
+                <Link href="/settings" className="text-gray-700 hover:text-gray-900 transition-colors">
+                  设置
+                </Link>
               </div>
             </div>
           </div>

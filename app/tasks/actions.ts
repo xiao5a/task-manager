@@ -9,7 +9,7 @@ export async function createTask(formData: FormData) {
   const title = formData.get('title') as string
   const description = formData.get('description') as string
   const departmentId = formData.get('departmentId') as string
-  const assignee = formData.get('assignee') as string
+  const assigneeId = formData.get('assigneeId') as string
   const dueDate = formData.get('dueDate') as string
   const priority = formData.get('priority') as string
   const reminderDays = formData.get('reminderDays') as string
@@ -23,7 +23,7 @@ export async function createTask(formData: FormData) {
       title,
       description: description || null,
       departmentId,
-      assignee: assignee || null,
+      assigneeId: assigneeId || null,
       dueDate: dueDate ? new Date(dueDate) : null,
       priority: (priority as any) || 'MEDIUM',
       reminderDays: reminderDays ? parseInt(reminderDays) : null,
@@ -53,6 +53,17 @@ export async function updateTaskPriority(taskId: string, priority: string) {
   await prisma.task.update({
     where: { id: taskId },
     data: { priority: priority as any }
+  })
+
+  revalidatePath('/tasks')
+  revalidatePath(`/tasks/${taskId}`)
+}
+
+// 更新任务负责人
+export async function updateTaskAssignee(taskId: string, assigneeId: string) {
+  await prisma.task.update({
+    where: { id: taskId },
+    data: { assigneeId: assigneeId || null }
   })
 
   revalidatePath('/tasks')

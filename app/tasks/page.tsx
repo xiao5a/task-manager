@@ -23,7 +23,7 @@ async function getTasks(filters: FilterParams) {
   }
 
   if (filters.assignee) {
-    where.assignee = filters.assignee
+    where.assigneeId = filters.assignee
   }
 
   if (filters.search) {
@@ -37,6 +37,7 @@ async function getTasks(filters: FilterParams) {
     where,
     include: {
       department: true,
+      assignee: true,
       nextSteps: {
         orderBy: { order: 'asc' }
       },
@@ -55,24 +56,20 @@ async function getTasks(filters: FilterParams) {
   return tasks
 }
 
-async function getUniqueAssignees() {
-  const assignees = await prisma.task.findMany({
-    where: {
-      assignee: {
-        not: null
-      }
-    },
-    select: {
-      assignee: true
-    },
-    distinct: ['assignee']
-  })
-
-  return assignees.map(a => a.assignee).filter(Boolean) as string[]
-}
-
 async function getDepartments() {
   return await prisma.department.findMany({
+    orderBy: { name: 'asc' }
+  })
+}
+
+async function getUsers() {
+  return await prisma.user.findMany({
+    where: {
+      active: true
+    },
+    include: {
+      department: true
+    },
     orderBy: { name: 'asc' }
   })
 }
@@ -91,10 +88,10 @@ export default async function TasksPage({
     search: params.search as string
   }
 
-  const [tasks, assignees, departments] = await Promise.all([
+  const [tasks, departments, users] = await Promise.all([
     getTasks(filters),
-    getUniqueAssignees(),
-    getDepartments()
+    getDepartments(),
+    getUsers()
   ])
 
   return (
@@ -104,10 +101,10 @@ export default async function TasksPage({
           <h1 className="text-3xl font-bold text-gray-900">任务看板</h1>
           <p className="text-gray-600 mt-2">管理和跟踪所有任务进度</p>
         </div>
-        <CreateTaskDialog departments={departments} />
+        <CreateTaskDialog departments={departments} users={users} />
       </div>
 
-      <TaskFilters assignees={assignees} />
+      <TaskFilters users={users} />
 
       <Suspense fallback={<div className="text-center py-12">加载中...</div>}>
         <TaskBoard tasks={tasks} />
