@@ -4,6 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+  url      = env("DATABASE_URL")
 }
 
 model Task {
@@ -13,8 +14,8 @@ model Task {
   department  Department   @relation(fields: [departmentId], references: [id])
   departmentId String
   assignee    String?
-  status      TaskStatus   @default(PENDING)
-  priority    Priority     @default(MEDIUM)
+  status      String       @default("PENDING")
+  priority    String       @default("MEDIUM")
   dueDate     DateTime?
   completedAt DateTime?
   reminderSent Boolean     @default(false)
@@ -46,17 +47,17 @@ model NextStep {
 }
 
 model Deliverable {
-  id          String           @id @default(cuid())
-  task        Task             @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  id          String   @id @default(cuid())
+  task        Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
   taskId      String
-  type        DeliverableType
+  type        String
   title       String
   description String?
   filePath    String?
   fileUrl     String?
-  verified    Boolean          @default(false)
+  verified    Boolean  @default(false)
   verifiedAt  DateTime?
-  createdAt   DateTime         @default(now())
+  createdAt   DateTime @default(now())
 }
 
 model Tag {
@@ -73,30 +74,4 @@ model Comment {
   taskId    String
   content   String
   createdAt DateTime @default(now())
-}
-
-enum TaskStatus {
-  PENDING
-  IN_PROGRESS
-  AWAITING
-  COMPLETED
-  CANCELLED
-}
-
-enum Priority {
-  LOW
-  MEDIUM
-  HIGH
-  URGENT
-}
-
-enum DeliverableType {
-  DOCUMENT
-  CODE
-  CONFIG
-  MEETING_NOTE
-  EMAIL
-  SIGNATURE
-  SCREENSHOT
-  OTHER
 }
