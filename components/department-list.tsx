@@ -108,18 +108,16 @@ export function DepartmentList({ departments }: DepartmentListProps) {
 
                     {/* 删除按钮 */}
                     <AlertDialog>
-                      <AlertDialogTrigger
-                        render={
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                            disabled={deletingId === department.id}
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        }
-                      />
+                      <AlertDialogTrigger asChild>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          disabled={deletingId === department.id}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>
                           <AlertDialogTitle>确认删除部门</AlertDialogTitle>

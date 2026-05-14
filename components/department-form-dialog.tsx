@@ -54,9 +54,11 @@ export function DepartmentFormDialog({ department, trigger }: DepartmentFormDial
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {trigger ? (
-        <DialogTrigger render={trigger} />
+        <DialogTrigger asChild>
+          {trigger}
+        </DialogTrigger>
       ) : (
-        <DialogTrigger>
+        <DialogTrigger asChild>
           <Button>
             <Plus className="w-4 h-4 mr-2" />
             添加部门

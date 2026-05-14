@@ -46,7 +46,7 @@ export function CreateTaskDialog({ departments, users }: CreateTaskDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger asChild>
         <Button>
           <Plus className="w-4 h-4 mr-2" />
           创建任务
